@@ -14,13 +14,13 @@
   <meta property="og:site_name" content="Pebella Calçados">
   <meta property="og:title" content="Pebella Calçados | Um novo estilo de andar">
   <meta property="og:description" content="Boutique premium em Engenheiro Coelho - SP. Beleza, conforto e elegância para acompanhar cada passo seu.">
-  <meta property="og:image" content="imagens/hero_desktop.webp">
+  <meta property="og:image" content="imagens/hero-poster-desktop.webp">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Pebella Calçados | Um novo estilo de andar">
   <meta name="twitter:description" content="Boutique premium em Engenheiro Coelho - SP. Calçados femininos, masculinos e infantis.">
-  <meta name="twitter:image" content="imagens/hero_desktop.webp">
+  <meta name="twitter:image" content="imagens/hero-poster-desktop.webp">
 
   <!-- Favicon / Logo -->
   <link rel="icon" type="image/webp" href="imagens/logo-pebella-v2.webp">
@@ -450,7 +450,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 50% 30%;
+      object-position: center;
     }
 
     /* Scrims localizados de contraste cinematográfico (sem escurecer excessivamente) */
@@ -1361,11 +1361,11 @@
       
       <!-- Envoltório de Mídia Full Screen / Full Bleed -->
       <div class="hero-media-wrapper">
-        <!-- Fallback de Imagem Responsiva (visível imediatamente e usado no mobile sem vídeo vertical) -->
+        <!-- Frame 0 exato do vídeo (carregamento instantâneo sem troca de imagem) -->
         <div class="hero-fallback-image" id="hero-fallback-image">
           <picture>
-            <source media="(min-width: 768px)" srcset="imagens/hero_desktop.webp" width="1440" height="810">
-            <img src="imagens/hero_mobile.webp" alt="Pebella Calçados Boutique" width="1000" height="2120" fetchpriority="high">
+            <source media="(min-width: 768px)" srcset="imagens/hero-poster-desktop.webp" width="1280" height="720">
+            <img src="imagens/hero-poster-mobile.webp" alt="Pebella Calçados Boutique" width="720" height="1280" fetchpriority="high">
           </picture>
         </div>
 
