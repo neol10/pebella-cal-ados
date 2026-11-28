@@ -1,0 +1,2328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pebella Calçados | Um novo estilo de andar</title>
+  <meta name="description" content="Pebella Calçados em Engenheiro Coelho, SP. Boutique premium de calçados femininos, masculinos e infantis: sandálias, rasteiras, tênis, crocs e bolsas.">
+  <meta name="theme-color" content="#FFF8F7">
+  <meta name="color-scheme" content="light">
+
+  <!-- Open Graph / Redes Sociais -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Pebella Calçados">
+  <meta property="og:title" content="Pebella Calçados | Um novo estilo de andar">
+  <meta property="og:description" content="Boutique premium em Engenheiro Coelho - SP. Beleza, conforto e elegância para acompanhar cada passo seu.">
+  <meta property="og:image" content="imagens/hero_desktop.webp">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pebella Calçados | Um novo estilo de andar">
+  <meta name="twitter:description" content="Boutique premium em Engenheiro Coelho - SP. Calçados femininos, masculinos e infantis.">
+  <meta name="twitter:image" content="imagens/hero_desktop.webp">
+
+  <!-- Favicon / Logo -->
+  <link rel="icon" type="image/webp" href="imagens/logo-pebella-v2.webp">
+  <link rel="apple-touch-icon" href="imagens/logo-pebella-v2.webp">
+
+  <!-- GSAP e ScrollTrigger (Local + Fallback CDN) -->
+  <script src="public/js/gsap.min.js"></script>
+  <script src="public/js/ScrollTrigger.min.js"></script>
+  <script>
+    if (typeof gsap === 'undefined') {
+      document.write('<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"><\/script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"><\/script>');
+    }
+  </script>
+
+  <!-- Tipografia Oficial da Boutique -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Schema.org Dados Estruturados -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ShoeStore",
+    "name": "Pebella Calçados",
+    "image": "imagens/logo-pebella-v2.webp",
+    "slogan": "Um novo estilo de andar.",
+    "description": "Boutique feminina e familiar de calçados premium em Engenheiro Coelho, SP.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Engenheiro Coelho",
+      "addressRegion": "SP",
+      "addressCountry": "BR"
+    },
+    "sameAs": [
+      "https://www.instagram.com/pebellacalcados/"
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      /* Paleta Exclusiva Pebella Calçados */
+      --bg: #FFF8F7;
+      --surface: #F8EBEC;
+      --blush: #F2D7DC;
+      --rose: #D68AA4;
+      --accent: #952F60;
+      --accent-hover: #7E244F;
+      --on: #FFF8F7;
+      --ink: #2E2027;
+      --muted: #6B5660;
+      --line: rgba(46, 32, 39, 0.16);
+      --card-shadow: 0 16px 36px -18px rgba(46, 32, 39, 0.18);
+      --dialog-shadow: 0 32px 70px -20px rgba(46, 32, 39, 0.35);
+
+      /* Tipografia */
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Jost', system-ui, -apple-system, sans-serif;
+
+      /* Curvas de Movimento (Emil Kowalski Design Engineering) */
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+      color-scheme: light;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: inherit;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    body {
+      font-family: var(--sans);
+      line-height: 1.55;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Acessibilidade: Skip link */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 1rem;
+      background: var(--accent);
+      color: var(--on);
+      padding: 0.8rem 1.4rem;
+      border-radius: 999px;
+      font-weight: 500;
+      z-index: 1000;
+      transition: top 0.3s ease;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      top: calc(0.8rem + env(safe-area-inset-top, 0px));
+    }
+
+    img, video {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* Container */
+    .wrap {
+      width: min(1280px, calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+    @media (max-width: 768px) {
+      .wrap {
+        width: min(100% - 1.8rem);
+      }
+    }
+
+    /* Tipografia de Cabeçalhos (baseline-ui: balance & pretty) */
+    h1, h2, h3, h4 {
+      font-family: var(--serif);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      line-height: 1.12;
+      text-wrap: balance;
+    }
+    p {
+      text-wrap: pretty;
+    }
+
+    /* Botões Comerciais (Emil Kowalski: propriedades explícitas, 160ms, active scale 0.97) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.78rem 1.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: transform 160ms var(--ease-out), background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+      cursor: pointer;
+      text-align: center;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .btn:hover {
+        background: var(--ink);
+        color: var(--bg);
+      }
+    }
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: var(--on);
+      border-color: var(--accent);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .btn.primary:hover {
+        background: var(--accent-hover);
+        border-color: var(--accent-hover);
+      }
+    }
+
+    /* Barra Superior Discreta */
+    .top-announcement {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0.42rem 1rem;
+      text-align: center;
+    }
+    .top-announcement strong {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* Cabeçalho Sticky Editorial */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 248, 247, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      transition: transform 280ms var(--ease-out), box-shadow 220ms ease;
+    }
+    header.hide {
+      transform: translateY(-100%);
+    }
+    header.stuck {
+      box-shadow: 0 8px 24px -18px rgba(46, 32, 39, 0.18);
+    }
+
+    .header-actions .btn {
+      padding: 0.62rem 1.35rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+    }
+
+    /* Barra de progresso de leitura */
+    .scroll-progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--rose);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      transition: transform 0.1s linear;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 1.5rem;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-family: var(--serif);
+      font-size: 1.9rem;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+    }
+    .brand-logo img {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: none;
+    }
+
+    /* Navegação Principal */
+    nav.nav-main ul {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+      align-items: center;
+    }
+    nav.nav-main a {
+      font-size: 0.94rem;
+      color: var(--ink);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      position: relative;
+      padding: 0.4rem 0;
+      transition: color 0.25s ease;
+    }
+    nav.nav-main a:hover {
+      color: var(--accent);
+    }
+    nav.nav-main a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    nav.nav-main a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    /* Botão Hambúrguer Mobile */
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 1.3rem;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    @media (max-width: 960px) {
+      .header-actions .btn {
+        display: none;
+      }
+      .menu-toggle {
+        display: flex;
+      }
+      nav.nav-main {
+        position: fixed;
+        top: 74px;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+        padding: 2rem 1.5rem;
+        box-shadow: 0 20px 30px rgba(46, 32, 39, 0.1);
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: opacity 220ms var(--ease-out), transform 260ms var(--ease-out), visibility 0s linear 260ms;
+      }
+      nav.nav-main.open {
+        visibility: visible;
+        opacity: 1;
+        transform: translateY(0);
+        transition: opacity 220ms var(--ease-out), transform 260ms var(--ease-out), visibility 0s linear 0s;
+      }
+      nav.nav-main ul {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.2rem;
+      }
+      nav.nav-main a {
+        font-size: 1.2rem;
+        font-family: var(--serif);
+      }
+    }
+
+    /* =========================================================
+       HERO CINEMATOGRÁFICO INTERATIVO (GSAP + ScrollTrigger)
+       Experiência Full Screen / Full Bleed inspirada no padrão Brumeli.
+       Controle por rolagem contínua (scrub: 0.28, ~300vh).
+       Sem autoplay convencional, sem loop, sem controles nativos.
+       ========================================================= */
+    .hero-cinematic {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      min-height: 580px;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: var(--blush);
+      color: var(--on);
+    }
+
+    /* Envoltório da Mídia (Full Screen / Full Bleed) */
+    .hero-media-wrapper {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 1;
+      background: var(--blush);
+    }
+
+    #hero-cinematic-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 280ms var(--ease-out);
+    }
+    #hero-cinematic-video.ready {
+      opacity: 1;
+    }
+
+    /* Fallback visual de imagem (Mobile sem vídeo vertical / reduced motion / erro) */
+    .hero-fallback-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      opacity: 1;
+      pointer-events: none;
+    }
+    .hero-fallback-image picture,
+    .hero-fallback-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 30%;
+    }
+
+    /* Scrims localizados de contraste cinematográfico (sem escurecer excessivamente) */
+    .hero-scrim-ambient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(46, 32, 39, 0.34) 0%,
+        rgba(46, 32, 39, 0.08) 38%,
+        rgba(46, 32, 39, 0.08) 66%,
+        rgba(46, 32, 39, 0.42) 100%
+      );
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* Scrim final revelado no Momento 4: clareia o lado direito para texto escuro */
+    .hero-scrim-final {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 248, 247, 0) 0%,
+        rgba(255, 248, 247, 0.08) 36%,
+        rgba(255, 248, 247, 0.84) 56%,
+        rgba(255, 248, 247, 0.96) 76%,
+        rgba(255, 248, 247, 0.99) 100%
+      );
+      opacity: 0;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    /* Container de Momentos Narrativos (Margens seguras em todas as viewports) */
+    .hero-stages-container {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .hero-moment {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(5rem, 10vh, 7.5rem) clamp(1.5rem, 6vw, 5.5rem) clamp(2rem, 5vh, 3.5rem);
+      pointer-events: none;
+    }
+
+    .hero-moment-inner {
+      width: 100%;
+      max-width: 1280px;
+      margin-inline: auto;
+    }
+
+    /* Momento 01 (0% a 25%) */
+    .moment-1 {
+      justify-content: space-between;
+    }
+    .moment-1-content {
+      max-width: min(640px, 100%);
+    }
+    .eyebrow-boutique {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #FFF8F7;
+      font-weight: 500;
+      margin-bottom: 1rem;
+      text-shadow: 0 2px 10px rgba(46, 32, 39, 0.65);
+    }
+    .moment-title {
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 6vw, 5.1rem);
+      line-height: 1.04;
+      color: #FFF8F7;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      overflow-wrap: break-word;
+      text-shadow: 0 4px 22px rgba(46, 32, 39, 0.68), 0 1px 4px rgba(46, 32, 39, 0.45);
+    }
+    .moment-title em {
+      font-style: italic;
+      color: #F8EBEC;
+    }
+
+    /* Indicador Role para Explorar */
+    .scroll-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+      color: #FFF8F7;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 500;
+      text-shadow: 0 2px 10px rgba(46, 32, 39, 0.7);
+    }
+    .scroll-arrow-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .scroll-arrow {
+      width: 16px;
+      height: 16px;
+      animation: arrowBob 2.2s var(--ease-in-out) infinite;
+    }
+    @keyframes arrowBob {
+      0%, 100% { transform: translateY(-2px); }
+      50% { transform: translateY(3px); }
+    }
+
+    /* Momentos 02 e 03 (25% a 75%) — Foco total na frase e no produto */
+    .moment-editorial-wrap {
+      max-width: min(560px, 100%);
+    }
+    .moment-3 .moment-editorial-wrap {
+      margin-left: auto;
+      text-align: right;
+    }
+    .moment-editorial-title {
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 5.8vw, 4.9rem);
+      line-height: 1.05;
+      color: #FFF8F7;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      overflow-wrap: break-word;
+      text-shadow: 0 4px 24px rgba(46, 32, 39, 0.72), 0 1px 4px rgba(46, 32, 39, 0.45);
+    }
+    .moment-editorial-title em {
+      font-style: italic;
+      color: #F8EBEC;
+    }
+
+    /* Momento 04 (75% a 100%) — Composição Final Editorial */
+    .moment-4-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+      width: 100%;
+    }
+    .moment-4-right {
+      grid-column: 2;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+    .final-editorial-card {
+      width: 100%;
+      max-width: 480px;
+      color: var(--ink);
+    }
+    .final-brand-header {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .final-brand-logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: none;
+    }
+    .final-brand-name {
+      font-family: var(--serif);
+      font-size: 1.7rem;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+    .final-title {
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 5vw, 4.1rem);
+      line-height: 1.04;
+      color: var(--ink);
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      margin-bottom: 0.9rem;
+    }
+    .final-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .final-subtitle {
+      font-size: 1.08rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 1.85rem;
+      max-width: 34ch;
+    }
+    .final-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+    .final-actions .btn {
+      pointer-events: auto;
+    }
+
+    /* Responsividade Mobile e Tablet (360px, 390px, 768px) */
+    @media (max-width: 860px) {
+      .hero-scrim-final {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 248, 247, 0) 10%,
+          rgba(255, 248, 247, 0.78) 46%,
+          rgba(255, 248, 247, 0.96) 72%,
+          rgba(255, 248, 247, 1) 100%
+        );
+      }
+      .moment-3 .moment-editorial-wrap {
+        margin-left: 0;
+        text-align: left;
+      }
+      .moment-4 {
+        justify-content: flex-end;
+        padding-bottom: clamp(1.75rem, 5vh, 3rem);
+      }
+      .moment-4-grid {
+        grid-template-columns: 1fr;
+      }
+      .moment-4-right {
+        grid-column: 1;
+        justify-content: flex-start;
+      }
+      .final-editorial-card {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-moment {
+        padding-inline: 1.25rem;
+      }
+      .final-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .final-actions .btn {
+        width: 100%;
+      }
+    }
+
+    /* Faixa de Categorias em Movimento Suave */
+    .brand-marquee {
+      overflow: hidden;
+      border-block: 1px solid var(--line);
+      padding: 1.2rem 0;
+      background: var(--bg);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 45s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    .marquee-track > div {
+      display: flex;
+      flex: none;
+    }
+    .marquee-track span {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.4rem, 2.8vw, 2.1rem);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .marquee-track span::after {
+      content: "·";
+      margin: 0 1.8rem;
+      color: var(--rose);
+      font-style: normal;
+    }
+    @keyframes marqueeScroll {
+      to { transform: translateX(-50%); }
+    }
+
+    /* Seções Gerais */
+    section {
+      padding: clamp(4rem, 8vw, 7.5rem) 0;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+    .section-header h2 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      max-width: 14ch;
+      color: var(--ink);
+    }
+    .section-header p {
+      max-width: 40ch;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    /* Seção de Coleções (Grid Editorial Assimétrico) */
+    .collections-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.6rem;
+    }
+    .collection-tile {
+      display: block;
+      text-align: left;
+      background: none;
+      border: 0;
+      color: inherit;
+      cursor: pointer;
+      position: relative;
+    }
+    .collection-tile .tile-thumb {
+      overflow: hidden;
+      background: var(--blush);
+      aspect-ratio: 4/5;
+      border-radius: 4px;
+      box-shadow: var(--card-shadow);
+    }
+    .collection-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .collection-tile:hover img {
+      transform: scale(1.05);
+    }
+    .collection-tile h3 {
+      font-size: 1.8rem;
+      margin-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      color: var(--ink);
+    }
+    .collection-tile small {
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .collection-tile:nth-child(1) { grid-column: span 5; }
+    .collection-tile:nth-child(2) { grid-column: span 4; margin-top: 3.5rem; }
+    .collection-tile:nth-child(3) { grid-column: span 3; }
+    .collection-tile:nth-child(4) { grid-column: span 3; }
+    .collection-tile:nth-child(5) { grid-column: span 4; margin-top: 2.5rem; }
+    .collection-tile:nth-child(6) { grid-column: span 5; }
+
+    @media (max-width: 860px) {
+      .collections-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.2rem;
+      }
+      .collection-tile:nth-child(n) {
+        grid-column: span 1;
+        margin-top: 0;
+      }
+      .collection-tile h3 {
+        font-size: 1.4rem;
+      }
+    }
+
+    /* Seção do Catálogo */
+    #catalogo {
+      background: var(--surface);
+    }
+    .category-chips {
+      display: flex;
+      gap: 0.65rem;
+      overflow-x: auto;
+      padding-bottom: 0.8rem;
+      margin-bottom: 2.6rem;
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+    }
+    .chip {
+      flex: none;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 0.58rem 1.35rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 160ms var(--ease-out), background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+    .chip:active {
+      transform: scale(0.97);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .chip:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+    }
+    .chip[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--on);
+      border-color: var(--accent);
+    }
+
+    /* Grid de Produtos (Editorial de Boutique — sem caixas genéricas) */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 3rem 1.8rem;
+      align-items: start;
+    }
+    .product-card {
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      transform: translateY(18px) scale(0.98);
+      transition: opacity 320ms var(--ease-out), transform 360ms var(--ease-out);
+    }
+    .product-card.in {
+      opacity: 1;
+      transform: none;
+    }
+    .product-card.out {
+      opacity: 0;
+      transform: translateY(-10px) scale(0.97);
+      transition: opacity 170ms var(--ease-out), transform 170ms var(--ease-out);
+      transition-delay: 0ms !important;
+    }
+    .product-thumb-btn {
+      width: 100%;
+      border: 0;
+      padding: 0;
+      background: var(--blush);
+      border-radius: 3px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      cursor: zoom-in;
+      position: relative;
+    }
+    .product-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 520ms var(--ease-out);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .product-card:hover .product-thumb-btn img {
+        transform: scale(1.04);
+      }
+    }
+    .product-thumb-btn.sm {
+      aspect-ratio: 1;
+    }
+    .product-thumb-btn.sm img {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .product-info {
+      margin-top: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      flex-grow: 1;
+    }
+    .product-cat {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 0.2rem;
+    }
+    .product-title {
+      font-size: 1.45rem;
+      color: var(--ink);
+      line-height: 1.22;
+      margin-bottom: 0.55rem;
+      flex-grow: 1;
+    }
+    .product-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--accent);
+      border-bottom: 1px solid currentColor;
+      transition: transform 160ms var(--ease-out), opacity 180ms ease;
+      cursor: pointer;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .product-cta-btn:hover {
+        opacity: 0.72;
+      }
+    }
+    .product-cta-btn:active {
+      transform: scale(0.97);
+    }
+
+    .catalog-note {
+      margin-top: 3.5rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 60ch;
+      border-left: 2px solid var(--rose);
+      padding-left: 1rem;
+    }
+
+    /* Seção Sobre a Boutique */
+    .about-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: clamp(2rem, 6vw, 6rem);
+      align-items: center;
+    }
+    .about-image {
+      position: relative;
+      max-width: 380px;
+    }
+    .about-image::after {
+      content: "";
+      position: absolute;
+      inset: 1.5rem -1.5rem -1.5rem 1.5rem;
+      border: 1px solid var(--rose);
+      z-index: -1;
+      border-radius: 4px;
+    }
+    .about-image img {
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+      box-shadow: var(--card-shadow);
+    }
+    .about-text h2 {
+      font-size: clamp(2.6rem, 5.5vw, 4.4rem);
+      margin-bottom: 1.5rem;
+      color: var(--ink);
+    }
+    .about-text p {
+      max-width: 48ch;
+      font-size: 1.12rem;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+    }
+    .about-text .btn {
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 860px) {
+      .about-layout {
+        grid-template-columns: 1fr;
+      }
+      .about-image {
+        margin: 0 1.5rem 1.5rem 0;
+      }
+    }
+
+    /* Seção de Contato e Localização */
+    #contato {
+      background: var(--blush);
+    }
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+    .contact-layout h2 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      margin-bottom: 1.2rem;
+      color: var(--ink);
+    }
+    .contact-dl {
+      border-top: 1px solid var(--line);
+    }
+    .contact-row {
+      display: grid;
+      grid-template-columns: 10rem 1fr;
+      gap: 1.2rem;
+      padding: 1.2rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .contact-row dt {
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    .contact-row dd a {
+      color: var(--accent);
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 1px;
+    }
+
+    @media (max-width: 860px) {
+      .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .contact-row {
+        grid-template-columns: 7.5rem 1fr;
+      }
+    }
+
+    /* Rodapé Institucional */
+    footer {
+      padding: 4rem 0 2.5rem;
+      border-top: 1px solid var(--line);
+      background: var(--bg);
+      margin-top: auto;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 3rem;
+    }
+    .footer-grid h4 {
+      font-size: 1.35rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+      color: var(--ink);
+    }
+    .footer-grid ul {
+      list-style: none;
+    }
+    .footer-grid li {
+      margin-bottom: 0.5rem;
+      color: var(--muted);
+    }
+    .footer-grid a:hover {
+      color: var(--accent);
+    }
+    .footer-bottom {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .footer-bottom a {
+      border-bottom: 1px solid var(--line);
+    }
+    @media (max-width: 760px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+
+    /* =========================================================
+       MODAL DE DETALHES DO PRODUTO (Inspirado na Black Store)
+       Tags semânticas, visualização ampliada, acessibilidade
+       ========================================================= */
+    dialog#product-modal {
+      border: 0;
+      padding: 0;
+      margin: auto;
+      width: min(960px, calc(100% - 2rem));
+      max-height: calc(100vh - 2rem);
+      background: var(--bg);
+      color: var(--ink);
+      overflow: auto;
+      border-radius: 6px;
+      box-shadow: var(--dialog-shadow);
+    }
+    dialog#product-modal::backdrop {
+      background: rgba(46, 32, 39, 0.65);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+    dialog[open] {
+      animation: modalPop 260ms var(--ease-out) both;
+    }
+    dialog[open]::backdrop {
+      animation: modalBackdropIn 220ms ease both;
+    }
+    dialog.closing {
+      animation: modalExit 180ms var(--ease-out) both;
+    }
+    dialog.closing::backdrop {
+      animation: modalBackdropOut 180ms ease both;
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(16px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes modalExit {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to { opacity: 0; transform: translateY(10px) scale(0.97); }
+    }
+    @keyframes modalBackdropIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes modalBackdropOut {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+    }
+    .modal-figure {
+      background: var(--blush);
+      display: grid;
+      place-items: center;
+      min-height: 380px;
+      position: relative;
+      overflow: hidden;
+    }
+    .modal-figure img {
+      width: 100%;
+      max-height: calc(90vh - 2rem);
+      object-fit: contain;
+      transition: transform 0.4s ease;
+    }
+    .modal-figure.sm img {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+    }
+    .modal-body {
+      padding: clamp(2rem, 4vw, 3.2rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 1.2rem;
+    }
+    .modal-badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--surface);
+      padding: 0.35rem 0.8rem;
+      border-radius: 4px;
+    }
+    .modal-body h2 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      line-height: 1.15;
+      color: var(--ink);
+    }
+    .modal-note {
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+    .modal-close-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .modal-close-btn:hover {
+      background: var(--surface);
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 760px) {
+      .modal-grid {
+        grid-template-columns: 1fr;
+      }
+      .modal-figure {
+        min-height: 280px;
+      }
+    }
+
+    /* =========================================================
+       BOTÃO FLUTUANTE DE ATENDIMENTO
+       Oculto durante o Hero para não competir com o vídeo;
+       revelado suavemente após a transição para o site.
+       ========================================================= */
+    .floating-contact-btn {
+      position: fixed;
+      right: clamp(1.2rem, 3vw, 2.2rem);
+      bottom: clamp(1.2rem, 3vw, 2.2rem);
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: var(--accent);
+      color: var(--on);
+      padding: 0.78rem 1.3rem;
+      border-radius: 999px;
+      box-shadow: 0 8px 22px rgba(149, 47, 96, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      opacity: 0;
+      transform: translateY(12px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out), background-color 180ms ease;
+    }
+    .floating-contact-btn.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .floating-contact-btn.visible:hover {
+        background: var(--accent-hover);
+        transform: translateY(-2px) scale(1.01);
+      }
+    }
+    .floating-contact-btn.visible:active {
+      transform: scale(0.97);
+    }
+    .floating-contact-btn svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    /* Suporte a Movimento Reduzido */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+      .product-card {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .hero-media img {
+        animation: none !important;
+        transform: none !important;
+      }
+      .marquee-track {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Acessibilidade -->
+  <a class="skip-link" href="#catalogo">Ir direto para o catálogo de calçados</a>
+
+  <!-- Cabeçalho Principal -->
+  <header id="site-header">
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <div class="wrap header-inner">
+      <a class="brand-logo" href="#inicio" aria-label="Pebella Calçados, Início">
+        <img src="imagens/logo-pebella-v2.webp" alt="Logo Pebella Calçados" width="52" height="52">
+        <span>Pebella</span>
+      </a>
+
+      <nav class="nav-main" id="nav-main" aria-label="Navegação Principal">
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#colecoes">Coleções</a></li>
+          <li><a href="#catalogo" data-filter="feminino">Feminino</a></li>
+          <li><a href="#catalogo" data-filter="masculino">Masculino</a></li>
+          <li><a href="#catalogo" data-filter="infantil">Infantil</a></li>
+          <li><a href="#catalogo" data-filter="bolsas">Bolsas</a></li>
+          <li><a href="#sobre">A Marca</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn primary" href="#colecoes">Explorar Coleção</a>
+        <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-main" aria-label="Abrir menu de navegação">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+
+    <!-- HERO CINEMATOGRÁFICO INTERATIVO COM SCRUB GSAP (Padrão Brumeli) -->
+    <section class="hero-cinematic" id="inicio" aria-label="Apresentação Cinematográfica da Boutique">
+      
+      <!-- Envoltório de Mídia Full Screen / Full Bleed -->
+      <div class="hero-media-wrapper">
+        <!-- Fallback de Imagem Responsiva (visível imediatamente e usado no mobile sem vídeo vertical) -->
+        <div class="hero-fallback-image" id="hero-fallback-image">
+          <picture>
+            <source media="(min-width: 768px)" srcset="imagens/hero_desktop.webp" width="1440" height="810">
+            <img src="imagens/hero_mobile.webp" alt="Pebella Calçados Boutique" width="1000" height="2120" fetchpriority="high">
+          </picture>
+        </div>
+
+        <!-- Vídeo carregado dinamicamente apenas para o dispositivo compatível (via Blob em memória / Range 206) -->
+        <video 
+          id="hero-cinematic-video" 
+          muted 
+          playsinline 
+          preload="auto" 
+          disablepictureinpicture 
+          aria-hidden="true" 
+          tabindex="-1"></video>
+
+        <!-- Scrims de Iluminação Cinematográfica -->
+        <div class="hero-scrim-ambient"></div>
+        <div class="hero-scrim-final" id="hero-scrim-final"></div>
+      </div>
+
+      <!-- Camada Narrativa em 4 Momentos Cinematográficos -->
+      <div class="hero-stages-container">
+        
+        <!-- MOMENTO 01 (0% a 25%) -->
+        <div class="hero-moment moment-1" id="hero-moment-1">
+          <div class="hero-moment-inner moment-1-content">
+            <span class="eyebrow-boutique">PEBELLA CALÇADOS</span>
+            <h1 class="moment-title">Cada passo conta<br><em>uma história.</em></h1>
+          </div>
+          <div class="hero-moment-inner">
+            <div class="scroll-indicator" id="hero-scroll-indicator">
+              <span class="scroll-text">ROLE PARA EXPLORAR</span>
+              <div class="scroll-arrow-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="scroll-arrow">
+                  <path d="M12 5v14M5 12l7 7 7-7"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MOMENTO 02 (25% a 50%) -->
+        <div class="hero-moment moment-2" id="hero-moment-2">
+          <div class="hero-moment-inner">
+            <div class="moment-editorial-wrap">
+              <h2 class="moment-editorial-title">Conforto que<br><em>você sente.</em></h2>
+            </div>
+          </div>
+        </div>
+
+        <!-- MOMENTO 03 (50% a 75%) -->
+        <div class="hero-moment moment-3" id="hero-moment-3">
+          <div class="hero-moment-inner">
+            <div class="moment-editorial-wrap">
+              <h2 class="moment-editorial-title">Estilo que<br><em>transforma.</em></h2>
+            </div>
+          </div>
+        </div>
+
+        <!-- MOMENTO 04 (75% a 100%) — Composição Final Editorial -->
+        <div class="hero-moment moment-4" id="hero-moment-4">
+          <div class="hero-moment-inner moment-4-grid">
+            <div class="moment-4-right">
+              <div class="final-editorial-card">
+                <div class="final-brand-header">
+                  <img src="imagens/logo-pebella-v2.webp" alt="Logo Pebella Calçados" class="final-brand-logo" width="68" height="68">
+                  <span class="final-brand-name">Pebella</span>
+                </div>
+                <h2 class="final-title">Um novo estilo<br><em>de andar.</em></h2>
+                <p class="final-subtitle">Beleza, conforto e estilo para acompanhar seus passos.</p>
+                <div class="final-actions">
+                  <a class="btn primary" href="#catalogo">EXPLORAR COLEÇÃO</a>
+                  <a class="btn" href="#sobre">CONHECER A PEBELLA</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- FAIXA MARQUEE DE CATEGORIAS -->
+    <div class="brand-marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div>
+          <span>Sandálias</span>
+          <span>Rasteiras</span>
+          <span>Chinelos e Crocs</span>
+          <span>Tênis Casuais</span>
+          <span>Linha Masculina</span>
+          <span>Linha Infantil</span>
+          <span>Bolsas Elegantes</span>
+        </div>
+        <div>
+          <span>Sandálias</span>
+          <span>Rasteiras</span>
+          <span>Chinelos e Crocs</span>
+          <span>Tênis Casuais</span>
+          <span>Linha Masculina</span>
+          <span>Linha Infantil</span>
+          <span>Bolsas Elegantes</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEÇÃO DE COLEÇÕES -->
+    <section id="colecoes">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <h2>Coleções</h2>
+            <p>Modelos selecionados para diferentes momentos, ocasiões e estilos de vida.</p>
+          </div>
+          <p style="color:var(--muted);font-size:0.95rem">Clique em uma coleção para filtrar as peças</p>
+        </div>
+        <div class="collections-grid" id="collections-tiles">
+          <!-- Gerado dinamicamente via JS a partir do catálogo real -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO DO CATÁLOGO DE PRODUTOS -->
+    <section id="catalogo">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <h2>As Peças da Loja</h2>
+            <p>Valores, numeração disponível e prazos são consultados diretamente com nosso atendimento.</p>
+          </div>
+        </div>
+
+        <!-- Filtros por Categoria -->
+        <div class="category-chips" id="category-chips" role="group" aria-label="Filtrar por categoria">
+          <!-- Gerado dinamicamente -->
+        </div>
+
+        <!-- Grid de Itens -->
+        <div class="products-grid" id="products-grid" aria-live="polite">
+          <!-- Cards de produtos gerados dinamicamente -->
+        </div>
+
+        <p class="catalog-note">
+          Estes são os modelos com fotografia já catalogados. Novos calçados e opções de bolsas chegam com frequência em nossa loja física.
+        </p>
+      </div>
+    </section>
+
+    <!-- SEÇÃO SOBRE A LOJA -->
+    <section id="sobre">
+      <div class="wrap about-layout">
+        <div class="about-image">
+          <img src="imagens/pebella_m2.webp" alt="Cliente com calçado Pebella e bolsa" width="900" height="1200" loading="lazy">
+        </div>
+        <div class="about-text">
+          <span class="hero-badge">Engenheiro Coelho · SP</span>
+          <h2>Seu estilo começa pelos pés.</h2>
+          <p>Na Pebella Calçados, você encontra opções para diferentes estilos, momentos e ocasiões da sua vida.</p>
+          <p>Oferecemos o melhor da moda em calçados femininos, masculinos e infantis, priorizando conforto de ponta a ponta e atendimento caloroso.</p>
+          <a class="btn primary" href="https://www.instagram.com/pebellacalcados/" target="_blank" rel="noopener">
+            Seguir @pebellacalcados no Instagram
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO DE CONTATO E INFORMAÇÕES -->
+    <section id="contato">
+      <div class="wrap contact-layout">
+        <div>
+          <span class="hero-badge">Atendimento Pebella</span>
+          <h2>Fale com a nossa equipe</h2>
+          <p style="color:var(--muted);max-width:36ch;margin-top:0.8rem">
+            Tire suas dúvidas sobre modelos, numerações disponíveis e consulte valores diretamente com nossa equipe.
+          </p>
+        </div>
+        <dl class="contact-dl">
+          <div class="contact-row">
+            <dt>Localização</dt>
+            <dd>Engenheiro Coelho, SP</dd>
+          </div>
+          <div class="contact-row">
+            <dt>Instagram</dt>
+            <dd><a href="https://www.instagram.com/pebellacalcados/" target="_blank" rel="noopener">@pebellacalcados</a></dd>
+          </div>
+          <div class="contact-row">
+            <dt>WhatsApp</dt>
+            <dd id="contact-whatsapp-status"><a href="https://www.instagram.com/pebellacalcados/" target="_blank" rel="noopener">Consultar via Instagram</a></dd>
+          </div>
+          <div class="contact-row">
+            <dt>Horários e Loja</dt>
+            <dd>Consulte horários atualizados pelo Instagram oficial.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ INSTITUCIONAL -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <img src="imagens/logo-pebella-v2.webp" alt="Logo Pebella Calçados" width="76" height="76" style="border-radius:50%;margin-bottom:1rem;">
+          <h4 style="font-size:1.6rem;margin-bottom:0.4rem">Pebella Calçados</h4>
+          <p style="color:var(--muted);max-width:32ch">Um novo estilo de andar. Beleza, conforto e elegância para os seus pés.</p>
+        </div>
+        <div>
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#colecoes">Coleções</a></li>
+            <li><a href="#catalogo">Catálogo de Calçados</a></li>
+            <li><a href="#sobre">A Marca</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Atendimento</h4>
+          <ul>
+            <li>Engenheiro Coelho, SP</li>
+            <li><a href="https://www.instagram.com/pebellacalcados/" target="_blank" rel="noopener">@pebellacalcados</a></li>
+            <li id="footer-wa-link">Atendimento Direto</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="current-year"></span> Pebella Calçados. Todos os direitos reservados.</span>
+        <span>Desenvolvido com excelência por <a href="https://newneo.com.br/" target="_blank" rel="noopener">NEWNEO</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DE DETALHES DO PRODUTO (Estilo Black Store / Acessível) -->
+  <dialog id="product-modal" aria-labelledby="modal-prod-title">
+    <button class="modal-close-btn" id="modal-close-btn" type="button" aria-label="Fechar visualização">✕</button>
+    <div class="modal-grid">
+      <figure class="modal-figure" id="modal-figure">
+        <img id="modal-prod-img" src="" alt="">
+      </figure>
+      <div class="modal-body">
+        <span class="modal-badge" id="modal-prod-category"></span>
+        <h2 id="modal-prod-title"></h2>
+        <p class="modal-note">
+          Valores, numeração disponível e detalhes de entrega são informados diretamente por nossa equipe.
+        </p>
+        <a class="btn primary" id="modal-prod-cta" target="_blank" rel="noopener">
+          <span>Consultar Disponibilidade</span>
+        </a>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- BOTÃO FLUTUANTE DE ATENDIMENTO -->
+  <a class="floating-contact-btn" id="floating-contact-btn" href="https://www.instagram.com/pebellacalcados/" target="_blank" rel="noopener" aria-label="Fale com a Pebella Calçados">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+    </svg>
+    <span>Fale Conosco</span>
+  </a>
+
+  <!-- SCRIPTS DA APLICAÇÃO -->
+  <script>
+    /* =========================================================
+       CONFIGURAÇÃO COMERCIAL PEBELLA CALÇADOS
+       - whatsapp: Preencher com DDI+DDD+número (ex.: "55199XXXXXXXX").
+         Se vazio, os botões direcionam com segurança para o Instagram oficial.
+       - heroVideo: Caminhos para os vídeos de alta qualidade do Google Flow:
+         desktop: vídeo 16:9 horizontal
+         mobile: vídeo 9:16 vertical
+         Se vazios, a imagem fallback permanece perfeita.
+       ========================================================= */
+    const CONFIG = {
+      whatsapp: "",
+      instagram: "https://www.instagram.com/pebellacalcados/",
+      heroVideo: {
+        desktop: "",
+        mobile: ""
+      }
+    };
+
+    /* =========================================================
+       DADOS DO CATÁLOGO OFICIAL (Sem informações fictícias)
+       ========================================================= */
+    const CATEGORIES = [
+      { key: "sandalias", name: "Sandálias", img: "imagens/pebella_i1.webp", alt: "Sandália de tiras pretas, vinho e caramelo" },
+      { key: "chinelos", name: "Chinelos e Crocs", img: "imagens/pebella_i2.webp", alt: "Rasteira dourada com pedrarias coloridas" },
+      { key: "tenis", name: "Tênis", img: "imagens/pebella_t2.webp", alt: "Par de tênis casual rosé com cadarço de cetim" },
+      { key: "masculino", name: "Masculino", img: "imagens/pebella_h5.webp", alt: "Calçado casual masculino" },
+      { key: "infantil", name: "Infantil", img: "imagens/pebella_kids.webp", alt: "Calçados casuais infantis" },
+      { key: "bolsas", name: "Bolsas", img: "imagens/pebella_bag.webp", alt: "Bolsa de mão elegante bege com chaveiro" }
+    ];
+
+    const PRODUCTS = [
+      { id: 0, name: "Sandália de tiras preta, vinho e caramelo", category: "Sandálias", tags: ["feminino", "sandalias"], img: "imagens/pebella_i1.webp", alt: "Sandália feminina de tiras pretas, vinho e caramelo com solado claro" },
+      { id: 1, name: "Sandália trançada com brilho", category: "Sandálias", tags: ["feminino", "sandalias"], img: "imagens/pebella_i10.webp", alt: "Sandália caramelo com tiras trançadas e acabamento com brilho" },
+      { id: 2, name: "Sandália de tiras pretas", category: "Sandálias", tags: ["feminino", "sandalias"], img: "imagens/pebella_sap.webp", alt: "Sandália preta de tiras com solado branco confortável", isSmall: true },
+      { id: 3, name: "Rasteira dourada com pedrarias", category: "Chinelos e Crocs", tags: ["feminino", "chinelos"], img: "imagens/pebella_i2.webp", alt: "Rasteira dourada com tira trançada e pedrarias coloridas" },
+      { id: 4, name: "Chinelo de couro caramelo com pedra", category: "Chinelos e Crocs", tags: ["feminino", "chinelos"], img: "imagens/pebella_i3.webp", alt: "Chinelo de couro caramelo elegante com pedra dourada" },
+      { id: 5, name: "Crocs bege com enfeites", category: "Chinelos e Crocs", tags: ["chinelos"], img: "imagens/pebella_crocs.webp", alt: "Crocs bege com enfeites delicados", isSmall: true },
+      { id: 6, name: "Tênis casual cinza", category: "Tênis", tags: ["feminino", "tenis"], img: "imagens/pebella_t1.webp", alt: "Tênis casual feminino cinza com cadarço largo" },
+      { id: 7, name: "Tênis casual rosé", category: "Tênis", tags: ["feminino", "tenis"], img: "imagens/pebella_t2.webp", alt: "Tênis casual feminino rosé com listras acetinadas" },
+      { id: 8, name: "Tênis preto e branco", category: "Tênis", tags: ["tenis"], img: "imagens/pebella_t3.webp", alt: "Tênis casual moderno preto e branco com solado plataforma" },
+      { id: 9, name: "Tênis esportivo branco", category: "Masculino", tags: ["masculino", "tenis"], img: "imagens/pebella_hi4.webp", alt: "Tênis esportivo masculino branco com detalhes cinza e preto" },
+      { id: 10, name: "Tênis casual off-white", category: "Masculino", tags: ["masculino", "tenis"], img: "imagens/pebella_hi5.webp", alt: "Tênis casual masculino off-white com solado alto" },
+      { id: 11, name: "Tênis casuais infantis", category: "Infantil", tags: ["infantil"], img: "imagens/pebella_kids.webp", alt: "Crianças usando tênis casuais confortáveis", ratio: "3/4" },
+      { id: 12, name: "Bolsa de mão bege", category: "Bolsas", tags: ["feminino", "bolsas"], img: "imagens/pebella_bag.webp", alt: "Bolsa de mão bege com chaveiro delicado", ratio: "3/4" }
+    ];
+
+    const FILTERS = [
+      ["todos", "Todos"],
+      ["feminino", "Feminino"],
+      ["sandalias", "Sandálias"],
+      ["chinelos", "Chinelos e Crocs"],
+      ["tenis", "Tênis"],
+      ["masculino", "Masculino"],
+      ["infantil", "Infantil"],
+      ["bolsas", "Bolsas"]
+    ];
+
+    // Variáveis e Seletores
+    const $ = s => document.querySelector(s);
+    const $$ = s => document.querySelectorAll(s);
+    const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Atualização de Ano no Rodapé
+    $('#current-year').textContent = new Date().getFullYear();
+
+    // Integração Comercial com WhatsApp e Instagram
+    const cleanWaNumber = CONFIG.whatsapp.replace(/\D/g, '');
+    if (cleanWaNumber) {
+      const waUrl = `https://wa.me/${cleanWaNumber}`;
+      $('#contact-whatsapp-status').innerHTML = `<a href="${waUrl}" target="_blank" rel="noopener">Falar pelo WhatsApp</a>`;
+      $('#floating-contact-btn').href = waUrl;
+      $('#footer-wa-link').innerHTML = `<a href="${waUrl}" target="_blank" rel="noopener">Chamar no WhatsApp</a>`;
+    }
+
+    function generateProductLink(productName) {
+      const message = encodeURIComponent(`Olá! Vi o modelo "${productName}" no site da Pebella Calçados e gostaria de consultar valores e numerações.`);
+      if (cleanWaNumber) {
+        return [`https://wa.me/${cleanWaNumber}?text=${message}`, "Consultar no WhatsApp"];
+      }
+      return [CONFIG.instagram, "Consultar no Instagram"];
+    }
+
+    // Renderizar Coleções
+    $('#collections-tiles').innerHTML = CATEGORIES.map(cat => `
+      <button class="collection-tile" type="button" data-filter="${cat.key}" aria-label="Ver peças da coleção ${cat.name}">
+        <div class="tile-thumb">
+          <img src="${cat.img}" alt="${cat.alt}" loading="lazy">
+        </div>
+        <h3>${cat.name} <small>Ver coleção →</small></h3>
+      </button>
+    `).join('');
+
+    // Renderizar Chips de Filtro
+    $('#category-chips').innerHTML = FILTERS.map(([key, label]) => `
+      <button class="chip" type="button" data-filter="${key}" aria-pressed="${key === 'todos'}">${label}</button>
+    `).join('');
+
+    // Estado Atual do Filtro
+    let currentFilter = 'todos';
+
+    function renderCatalog() {
+      const filtered = PRODUCTS.filter(item => currentFilter === 'todos' || item.tags.includes(currentFilter));
+      const delays = [0, 45, 85, 120, 150, 175, 195];
+
+      $('#products-grid').innerHTML = filtered.map((item, idx) => {
+        const delay = delays[Math.min(idx, delays.length - 1)];
+        return `
+          <article class="product-card" style="transition-delay: ${delay}ms">
+            <button type="button" class="product-thumb-btn ${item.isSmall ? 'sm' : ''}" data-product-id="${item.id}" aria-label="Ampliar detalhes de ${item.name}" style="${item.isSmall ? '' : `aspect-ratio: ${item.ratio || '1/1'}`}">
+              <img src="${item.img}" alt="${item.alt}" loading="lazy" decoding="async">
+            </button>
+            <div class="product-info">
+              <span class="product-cat">${item.category}</span>
+              <h3 class="product-title">${item.name}</h3>
+              <button type="button" class="product-cta-btn" data-product-id="${item.id}">
+                Ver detalhes
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Animação de entrada orgânica em onda
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          $$('.product-card').forEach(card => card.classList.add('in'));
+        });
+      });
+
+      // Atualiza botões de chip
+      $$('.chip').forEach(btn => {
+        btn.setAttribute('aria-pressed', btn.dataset.filter === currentFilter);
+      });
+    }
+
+    let filterSwapTimer = null;
+    function applyFilter(filterKey, shouldScroll) {
+      if (shouldScroll) {
+        $('#catalogo').scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      }
+      if (filterKey === currentFilter) return;
+      currentFilter = filterKey;
+
+      const currentCards = $$('.product-card');
+      if (!currentCards.length || prefersReducedMotion) {
+        renderCatalog();
+        return;
+      }
+
+      // Saída simultânea e rápida dos cards atuais antes da entrada dos novos
+      clearTimeout(filterSwapTimer);
+      $$('.chip').forEach(btn => {
+        btn.setAttribute('aria-pressed', btn.dataset.filter === currentFilter);
+      });
+      currentCards.forEach(card => {
+        card.classList.remove('in');
+        card.classList.add('out');
+      });
+      filterSwapTimer = setTimeout(renderCatalog, 175);
+    }
+
+    // Interações de Filtro no Catálogo e no Menu
+    document.addEventListener('click', e => {
+      const target = e.target.closest('[data-filter]');
+      if (!target) return;
+
+      const filterKey = target.dataset.filter;
+      if (target.tagName === 'A') {
+        e.preventDefault();
+        applyFilter(filterKey, true);
+        $('#nav-main').classList.remove('open');
+        $('#menu-toggle').setAttribute('aria-expanded', 'false');
+      } else {
+        applyFilter(filterKey, target.classList.contains('collection-tile'));
+      }
+    });
+
+    renderCatalog();
+
+    // Menu Hambúrguer Mobile
+    const menuToggle = $('#menu-toggle');
+    const navMain = $('#nav-main');
+
+    menuToggle.onclick = () => {
+      const isOpen = navMain.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', isOpen);
+      menuToggle.textContent = isOpen ? '✕' : '☰';
+    };
+
+    navMain.addEventListener('click', e => {
+      if (e.target.closest('a')) {
+        navMain.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰';
+      }
+    });
+
+    // Modal de Detalhes do Produto (Dialog)
+    const productModal = $('#product-modal');
+    const modalCloseBtn = $('#modal-close-btn');
+
+    function openProductModal(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const [linkUrl, linkLabel] = generateProductLink(product.name);
+
+      $('#modal-prod-img').src = product.img;
+      $('#modal-prod-img').alt = product.alt;
+      $('#modal-figure').className = 'modal-figure' + (product.isSmall ? ' sm' : '');
+      $('#modal-prod-category').textContent = product.category;
+      $('#modal-prod-title').textContent = product.name;
+
+      const ctaBtn = $('#modal-prod-cta');
+      ctaBtn.href = linkUrl;
+      ctaBtn.querySelector('span').textContent = linkLabel;
+
+      productModal.showModal();
+    }
+
+    function closeProductModal() {
+      if (!productModal.open || productModal.classList.contains('closing')) return;
+      if (prefersReducedMotion) {
+        productModal.close();
+        return;
+      }
+      productModal.classList.add('closing');
+      setTimeout(() => {
+        productModal.close();
+        productModal.classList.remove('closing');
+      }, 180);
+    }
+
+    document.addEventListener('click', e => {
+      const opener = e.target.closest('[data-product-id]');
+      if (opener) {
+        openProductModal(+opener.dataset.productId);
+      }
+    });
+
+    modalCloseBtn.onclick = closeProductModal;
+    productModal.addEventListener('cancel', e => {
+      e.preventDefault();
+      closeProductModal();
+    });
+    productModal.addEventListener('click', e => {
+      if (e.target === productModal) closeProductModal();
+    });
+
+    // =========================================================
+    // HERO CINEMATOGRÁFICO INTERATIVO — GSAP + SCROLLTRIGGER
+    // Padrão de Alta Performance (Brumeli Gourmet / NEWNEO)
+    // - Carregamento do vídeo em Blob URL em memória (seek 0ms)
+    //   com fallback direto para HTTP 206 Range
+    // - Única timeline mestra GSAP sincronizando vídeo e textos
+    // - Controle de seeks concorrentes via rAF + evento seeked
+    // - Fallback mobile automático até existir hero-mobile.mp4
+    // =========================================================
+    const HERO_MEDIA = {
+      desktop: 'public/videos/hero-desktop-scrub.mp4',
+      desktopFallback: 'public/videos/hero-desktop.mp4',
+      mobile: 'public/videos/hero-mobile-scrub.mp4',
+      mobileFallback: 'public/videos/hero-mobile.mp4'
+    };
+
+    const heroSection = $('#inicio');
+    const heroVideo = $('#hero-cinematic-video');
+    const floatingContactBtn = $('#floating-contact-btn');
+    const desktopMediaQuery = matchMedia('(min-width: 768px)');
+
+    // Estado de controle de seek (sem loops, sem concorrência)
+    let videoDuration = 8.04;
+    let isVideoInitialized = false;
+    let isSeeking = false;
+    let pendingSeekTime = null;
+    let lastRequestedTime = -1;
+    let seekRafId = null;
+    let currentProgress = 0;
+    let activeBlobUrl = null;
+    let heroTimeline = null;
+
+    function flushSeek() {
+      seekRafId = null;
+      if (!heroVideo || isSeeking || pendingSeekTime === null) return;
+      if (heroVideo.readyState < 1) return;
+
+      const target = pendingSeekTime;
+      pendingSeekTime = null;
+      isSeeking = true;
+
+      try {
+        if (typeof heroVideo.fastSeek === 'function' && Math.abs(heroVideo.currentTime - target) > 0.35) {
+          heroVideo.currentTime = target;
+        } else {
+          heroVideo.currentTime = target;
+        }
+      } catch (err) {
+        isSeeking = false;
+      }
+    }
+
+    function scheduleSeek(progress) {
+      currentProgress = progress;
+      if (!heroVideo || !heroVideo.src) return;
+      const dur = videoDuration > 0 ? videoDuration : 8.04;
+      const clamped = Math.max(0, Math.min(dur - 0.04, progress * dur));
+
+      if (Math.abs(clamped - lastRequestedTime) < 0.008) return;
+      lastRequestedTime = clamped;
+      pendingSeekTime = clamped;
+
+      if (seekRafId === null) {
+        seekRafId = requestAnimationFrame(flushSeek);
+      }
+    }
+
+    async function loadHeroVideoForViewport() {
+      if (!heroVideo) return;
+      const targetSrc = desktopMediaQuery.matches ? HERO_MEDIA.desktop : HERO_MEDIA.mobile;
+
+      // Limpa Blob anterior se houver troca de viewport
+      if (activeBlobUrl) {
+        URL.revokeObjectURL(activeBlobUrl);
+        activeBlobUrl = null;
+      }
+
+      // Mobile sem vídeo vertical: mantém fallback visual de imagem sem carregar vídeo desktop
+      if (!targetSrc) {
+        heroVideo.pause();
+        heroVideo.removeAttribute('src');
+        heroVideo.classList.remove('ready');
+        return;
+      }
+
+      isVideoInitialized = false;
+      isSeeking = false;
+      pendingSeekTime = null;
+      lastRequestedTime = -1;
+
+      // Tenta baixar em Blob em memória (mesmo padrão do Brumeli: seek instantâneo sem travar)
+      try {
+        const res = await fetch(targetSrc);
+        if (!res.ok) throw new Error('Video fetch failed');
+        const blob = await res.blob();
+        activeBlobUrl = URL.createObjectURL(blob);
+        heroVideo.src = activeBlobUrl;
+        heroVideo.load();
+      } catch (err) {
+        // Fallback direto para URL com suporte a HTTP 206 Range
+        heroVideo.src = targetSrc;
+        heroVideo.load();
+      }
+    }
+
+    function initHeroCinematic() {
+      if (!heroSection || !heroVideo) return;
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Respeita prefers-reduced-motion: exibe composição final limpa sem pin
+      if (prefersReducedMotion) {
+        gsap.set('#hero-moment-1', { opacity: 0 });
+        gsap.set('#hero-moment-2', { opacity: 0 });
+        gsap.set('#hero-moment-3', { opacity: 0 });
+        gsap.set('#hero-moment-4', { opacity: 1, y: 0, pointerEvents: 'auto' });
+        gsap.set('#hero-scrim-final', { opacity: 1 });
+        if (floatingContactBtn) floatingContactBtn.classList.add('visible');
+        return;
+      }
+
+      // Handlers únicos de ciclo de vida do vídeo
+      const handleLoadedMetadata = () => {
+        if (isVideoInitialized) return;
+        isVideoInitialized = true;
+        if (Number.isFinite(heroVideo.duration) && heroVideo.duration > 0) {
+          videoDuration = heroVideo.duration;
+        }
+        heroVideo.pause();
+        heroVideo.classList.add('ready');
+
+        // Posiciona no frame correspondente ao progresso atual (0 no topo)
+        const initialTime = Math.max(0.001, Math.min(videoDuration - 0.04, currentProgress * videoDuration));
+        pendingSeekTime = initialTime;
+        lastRequestedTime = initialTime;
+        if (seekRafId === null) {
+          seekRafId = requestAnimationFrame(flushSeek);
+        }
+      };
+
+      const handleSeeked = () => {
+        isSeeking = false;
+        if (heroSection && heroVideo) {
+          heroSection.dataset.heroTime = heroVideo.currentTime.toFixed(2);
+          heroSection.dataset.heroProgress = currentProgress.toFixed(2);
+        }
+        if (pendingSeekTime !== null && seekRafId === null) {
+          seekRafId = requestAnimationFrame(flushSeek);
+        }
+      };
+
+      const handleVideoError = () => {
+        const fallbackSrc = desktopMediaQuery.matches ? HERO_MEDIA.desktopFallback : HERO_MEDIA.mobileFallback;
+        if (heroVideo.src && fallbackSrc && !heroVideo.src.includes(fallbackSrc)) {
+          heroVideo.src = fallbackSrc;
+          heroVideo.load();
+        } else {
+          heroVideo.classList.remove('ready');
+        }
+      };
+
+      heroVideo.addEventListener('loadedmetadata', handleLoadedMetadata);
+      heroVideo.addEventListener('seeked', handleSeeked);
+      heroVideo.addEventListener('error', handleVideoError);
+
+      // Carrega exclusivamente a mídia do dispositivo atual
+      loadHeroVideoForViewport();
+      desktopMediaQuery.addEventListener('change', loadHeroVideoForViewport);
+
+      // Estados iniciais determinísticos dos 4 momentos
+      gsap.set('#hero-moment-1', { opacity: 1, y: 0 });
+      gsap.set('#hero-moment-2', { opacity: 0, y: 24 });
+      gsap.set('#hero-moment-3', { opacity: 0, y: 24 });
+      gsap.set('#hero-moment-4', { opacity: 0, y: 24, pointerEvents: 'none' });
+      gsap.set('#hero-scrim-final', { opacity: 0 });
+
+      const videoProxy = { progress: 0 };
+
+      // ÚNICA TIMELINE MESTRA GSAP (pin: true, scrub: 0.28, ~300vh)
+      heroTimeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: heroSection,
+          start: "top top",
+          end: "+=300%",
+          pin: true,
+          pinSpacing: true,
+          scrub: 0.28,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onLeave: () => {
+            if (floatingContactBtn) floatingContactBtn.classList.add('visible');
+          },
+          onEnterBack: () => {
+            if (floatingContactBtn) floatingContactBtn.classList.remove('visible');
+          }
+        }
+      });
+
+      // 1. Sincronização do vídeo com o progresso efetivo da timeline suavizada
+      heroTimeline.to(
+        videoProxy,
+        {
+          progress: 1,
+          duration: 1,
+          ease: "none",
+          onUpdate: () => {
+            scheduleSeek(videoProxy.progress);
+          }
+        },
+        0
+      );
+
+      // MOMENTO 01 (0% a 25%): visível no início, sai suavemente em 0.16 -> 0.24
+      heroTimeline.to(
+        '#hero-moment-1',
+        { opacity: 0, y: -22, duration: 0.08, ease: "power2.out" },
+        0.16
+      );
+
+      // MOMENTO 02 (25% a 50%): entra em 0.24 -> 0.32, sai em 0.42 -> 0.50
+      heroTimeline
+        .to(
+          '#hero-moment-2',
+          { opacity: 1, y: 0, duration: 0.08, ease: "power2.out" },
+          0.24
+        )
+        .to(
+          '#hero-moment-2',
+          { opacity: 0, y: -22, duration: 0.08, ease: "power2.out" },
+          0.42
+        );
+
+      // MOMENTO 03 (50% a 75%): entra em 0.50 -> 0.58, sai em 0.67 -> 0.75
+      heroTimeline
+        .to(
+          '#hero-moment-3',
+          { opacity: 1, y: 0, duration: 0.08, ease: "power2.out" },
+          0.50
+        )
+        .to(
+          '#hero-moment-3',
+          { opacity: 0, y: -22, duration: 0.08, ease: "power2.out" },
+          0.67
+        );
+
+      // MOMENTO 04 (75% a 100%): Revelação final da marca e CTAs
+      heroTimeline
+        .to(
+          '#hero-scrim-final',
+          { opacity: 1, duration: 0.12, ease: "power2.out" },
+          0.73
+        )
+        .to(
+          '#hero-moment-4',
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.12,
+            ease: "power2.out",
+            onStart: () => {
+              const m4 = document.querySelector('#hero-moment-4');
+              if (m4) m4.style.pointerEvents = 'auto';
+            },
+            onReverseComplete: () => {
+              const m4 = document.querySelector('#hero-moment-4');
+              if (m4) m4.style.pointerEvents = 'none';
+            }
+          },
+          0.75
+        );
+
+      // Cleanup completo ao descarregar a página
+      addEventListener('beforeunload', () => {
+        if (seekRafId !== null) cancelAnimationFrame(seekRafId);
+        if (heroTimeline) heroTimeline.kill();
+        if (activeBlobUrl) URL.revokeObjectURL(activeBlobUrl);
+        heroVideo.removeEventListener('loadedmetadata', handleLoadedMetadata);
+        heroVideo.removeEventListener('seeked', handleSeeked);
+        heroVideo.removeEventListener('error', handleVideoError);
+      });
+
+      // Interface de diagnóstico somente leitura para testes automatizados
+      window.__pebellaHeroDebug = {
+        getState: () => ({
+          duration: videoDuration,
+          currentTime: heroVideo ? Number(heroVideo.currentTime.toFixed(3)) : 0,
+          readyState: heroVideo ? heroVideo.readyState : 0,
+          progress: Number(currentProgress.toFixed(3)),
+          timelineProgress: heroTimeline ? Number(heroTimeline.progress().toFixed(3)) : 0,
+          hasBlobSrc: Boolean(activeBlobUrl),
+          isSeeking
+        })
+      };
+
+      // =========================================================
+      // ANIMAÇÕES DE ENTRADA E SAÍDA NAS SEÇÕES (GSAP ScrollTrigger)
+      // GPU-only (transform, opacity, clip-path) + toggleActions bidirecional
+      // =========================================================
+      // Entrada inicial suave do Momento 1 ao carregar a página
+      gsap.from('#hero-moment-1 .moment-1-content', {
+        opacity: 0,
+        y: 18,
+        duration: 0.65,
+        ease: 'power3.out',
+        clearProps: 'transform'
+      });
+
+      // Cabeçalhos das seções (entram ao rolar para baixo, revertem ao subir)
+      gsap.utils.toArray('.section-header').forEach(el => {
+        gsap.fromTo(el,
+          { opacity: 0, y: 24 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 86%',
+              end: 'bottom 15%',
+              toggleActions: 'play none none reverse'
+            }
+          }
+        );
+      });
+
+      // Coleções: revelação editorial com clip-path + entrada/saída bidirecional
+      const tiles = gsap.utils.toArray('.collection-tile');
+      if (tiles.length) {
+        gsap.fromTo(tiles,
+          { opacity: 0, y: 28, clipPath: 'inset(0 0 12% 0)' },
+          {
+            opacity: 1,
+            y: 0,
+            clipPath: 'inset(0 0 0% 0)',
+            duration: 0.65,
+            ease: 'power3.out',
+            stagger: { amount: 0.28, ease: 'power2.out' },
+            scrollTrigger: {
+              trigger: '#collections-tiles',
+              start: 'top 84%',
+              toggleActions: 'play none none reverse'
+            }
+          }
+        );
+      }
+
+      // Seção Sobre: imagem e texto coordenados em overlap orgânico
+      const aboutSection = $('#sobre');
+      if (aboutSection) {
+        const aboutTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: aboutSection,
+            start: 'top 82%',
+            toggleActions: 'play none none reverse'
+          }
+        });
+        aboutTl
+          .fromTo('.about-image',
+            { opacity: 0, y: 26, clipPath: 'inset(0 0 10% 0)' },
+            { opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0)', duration: 0.65, ease: 'power3.out' },
+            0
+          )
+          .fromTo('.about-text',
+            { opacity: 0, y: 22 },
+            { opacity: 1, y: 0, duration: 0.55, ease: 'power3.out' },
+            0.09
+          );
+      }
+
+      // Seção Contato: linhas entram em onda e revertem ao sair
+      const contactRows = gsap.utils.toArray('.contact-row');
+      if (contactRows.length) {
+        gsap.fromTo(contactRows,
+          { opacity: 0, y: 16 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.45,
+            ease: 'power3.out',
+            stagger: { amount: 0.16, ease: 'power2.out' },
+            scrollTrigger: {
+              trigger: '#contato',
+              start: 'top 82%',
+              toggleActions: 'play none none reverse'
+            }
+          }
+        );
+      }
+
+      // Pausa marquee fora da tela (regra de performance baseline-ui)
+      const marqueeTrack = $('.marquee-track');
+      const marqueeBand = $('.brand-marquee');
+      if (marqueeTrack && marqueeBand && 'IntersectionObserver' in window) {
+        new IntersectionObserver(entries => {
+          marqueeTrack.style.animationPlayState = entries[0].isIntersecting ? 'running' : 'paused';
+        }).observe(marqueeBand);
+      }
+    }
+
+    // Inicialização segura quando GSAP e ScrollTrigger estiverem prontos
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+      initHeroCinematic();
+    } else {
+      addEventListener('DOMContentLoaded', initHeroCinematic);
+    }
+
+    // =========================================================
+    // BARRA DE SCROLL E CABEÇALHO RECOLHÍVEL
+    // =========================================================
+    const header = $('#site-header');
+    const progressBar = $('#scroll-progress');
+    let lastScrollY = scrollY;
+    let isTicking = false;
+
+    function handleScroll() {
+      isTicking = false;
+      const currentY = scrollY;
+      const viewHeight = innerHeight;
+      const scrollHeight = document.documentElement.scrollHeight;
+
+      // Barra de progresso de leitura
+      const progress = Math.min(1, currentY / Math.max(1, scrollHeight - viewHeight));
+      progressBar.style.transform = `scaleX(${progress})`;
+
+      // Header stuck e autohide
+      header.classList.toggle('stuck', currentY > 15);
+      if (!navMain.classList.contains('open')) {
+        if (currentY > lastScrollY + 8 && currentY > 280) {
+          header.classList.add('hide');
+        } else if (currentY < lastScrollY - 8 || currentY < 280) {
+          header.classList.remove('hide');
+        }
+      }
+      lastScrollY = currentY;
+    }
+
+    addEventListener('scroll', () => {
+      if (!isTicking) {
+        isTicking = true;
+        requestAnimationFrame(handleScroll);
+      }
+    }, { passive: true });
+    handleScroll();
+  </script>
+</body>
+</html>
